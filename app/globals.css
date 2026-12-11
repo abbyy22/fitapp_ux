@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --o: #ff8c00;
+  --bg: #121212;
+  --c: #232323;
+  --m: #9a9a9a;
+  --h: "Archivo Black", Impact, sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  @apply h-full bg-[#050505] font-sans text-[13px] text-white;
+}
+
+#app {
+  @apply relative mx-auto h-[100dvh] max-w-[430px] overflow-hidden bg-fit-background;
+  box-shadow: 0 0 0 1px #222;
+}
+
+#app::before {
+  content: "";
+  @apply pointer-events-none absolute -right-[120px] top-1/4 h-[300px] w-[260px];
+  background: radial-gradient(#ff8c0066, transparent 70%);
+}
+
+#v {
+  @apply relative h-full overflow-y-auto px-[18px] pb-[100px] pt-[18px];
+}
+
+#v.np {
+  @apply pb-5;
+}
+
+.h,
+h1,
+h2 {
+  @apply font-display uppercase tracking-[0.3px] text-fit-orange;
+}
+
+h2 {
+  @apply mb-2.5 text-sm;
+}
+
+.card {
+  @apply mb-3.5 rounded-xl border border-white/[0.08] bg-fit-card p-3.5;
+}
+
+.btn {
+  @apply mt-2 block w-full cursor-pointer rounded-lg border-0 bg-fit-orange p-2.5 text-xs font-semibold text-[#111];
+}
+
+.btn.o {
+  @apply border border-fit-orange bg-transparent text-fit-orange;
+}
+
+.btn:active {
+  @apply opacity-70;
+}
+
+.row {
+  @apply flex items-center justify-between gap-2;
+}
+
+.top {
+  @apply mb-4 flex items-center justify-between;
+}
+
+.logo {
+  @apply grid h-[30px] w-[30px] place-items-center rounded-full bg-fit-orange text-base text-white;
+}
+
+.ic {
+  @apply relative cursor-pointer border-0 bg-transparent text-xl text-fit-orange;
+}
+
+.dot::after {
+  content: "";
+  @apply absolute right-0 top-0 h-[7px] w-[7px] rounded-full bg-red-600;
+}
+
+input {
+  @apply mt-2.5 w-full rounded-lg border border-white/30 bg-white/[0.05] p-[11px] text-xs text-white outline-none;
+}
+
+input:focus {
+  @apply border-fit-orange;
+}
+
+.tag {
+  @apply inline-block rounded-md bg-fit-orange px-[9px] py-[3px] text-[10px] font-semibold text-[#111];
+}
+
+.big {
+  @apply font-display text-[17px];
+}
+
+.muted {
+  @apply text-[11px] text-fit-muted;
+}
+
+.item {
+  @apply mb-2.5 cursor-pointer rounded-[10px] border border-white/[0.08] bg-fit-card px-3 py-[11px] text-fit-orange;
+}
+
+.item small {
+  @apply mt-0.5 block text-[10px] text-[#ccc];
+}
+
+.dots {
+  @apply h-[22px] w-[22px] cursor-pointer rounded-full border-0 bg-fit-orange font-bold text-[#111];
+}
+
+.bar {
+  @apply my-2 h-1.5 rounded bg-[#444];
+}
+
+.bar i {
+  @apply block h-full rounded bg-fit-orange;
+}
+
+#nav {
+  @apply absolute bottom-0 left-0 right-0 z-[5] hidden h-[72px] items-center justify-around rounded-t-[28px] border-t border-white/[0.08] bg-[#181818];
+}
+
+#nav.on {
+  @apply flex;
+}
+
+#nav button {
+  @apply flex cursor-pointer flex-col items-center gap-[3px] border-0 bg-transparent text-[10px] text-[#a56a1a];
+}
+
+#nav button b {
+  @apply text-xl;
+}
+
+#nav button.a {
+  @apply text-fit-orange;
+}
+
+#nav .plus {
+  @apply -mt-1.5 h-12 w-12 justify-center rounded-full bg-fit-orange text-[30px] text-[#111];
+}
+
+#ov {
+  @apply absolute inset-0 z-10 hidden items-end bg-black/60;
+}
+
+#ov.on {
+  @apply flex;
+}
+
+.sheet {
+  @apply max-h-[90%] w-full overflow-auto rounded-t-[20px] border-t-2 border-fit-orange bg-[#1c1c1c] p-[18px];
+}
+
+.grid {
+  display: grid;
+  @apply grid-cols-2 gap-2.5;
+}
+
+.tile {
+  @apply cursor-pointer rounded-lg border-0 bg-[#2a2a2a] px-2 py-[22px] text-xs font-semibold text-fit-orange;
+}
+
+.tile b {
+  @apply mb-1.5 block text-[22px];
+}
+
+#toast {
+  @apply absolute left-1/2 top-4 z-20 max-w-[90%] -translate-x-1/2 -translate-y-[80px] rounded-[20px] bg-fit-orange px-4 py-[9px] text-xs font-semibold text-[#111] transition duration-300;
+}
+
+#toast.on {
+  @apply translate-y-0;
+}
+
+.menu {
+  @apply absolute right-[18px] top-14 z-[6] min-w-[130px] rounded-[10px] border border-white/[0.13] bg-[#1c1c1c] p-1.5;
+}
+
+.menu div {
+  @apply cursor-pointer px-2.5 py-2 text-fit-orange;
+}
+
+.auth {
+  @apply pt-[50px] text-center;
+}
+
+.auth .logo {
+  @apply mx-auto mb-6 h-[100px] w-[100px] text-[46px];
+}
+
+.auth .card {
+  @apply text-center;
+}
+
+.auth h1 {
+  @apply mb-2 text-2xl;
+}
+
+.ob {
+  @apply mt-[30px] text-left;
+}
+
+.ob .card {
+  @apply flex h-[420px] flex-col justify-end;
+}
+
+.ill {
+  @apply m-auto text-center text-[90px];
+}
+
+.pg {
+  @apply flex gap-1.5;
+}
+
+.pg i {
+  @apply h-1 w-[30px] rounded-[3px] bg-[#ffe1b5];
+}
+
+.pg i.a {
+  @apply bg-fit-orange;
+}
+
+table {
+  @apply w-full border-collapse text-[11px];
+}
+
+td,
+th {
+  @apply p-[5px] text-center font-normal;
+}
+
+td input {
+  @apply m-0 w-[52px] p-[5px] text-center;
+}
+
+.ring {
+  @apply relative h-[110px] w-[110px];
+}
+
+.ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring div {
+  @apply absolute inset-0 grid place-content-center text-center font-display text-sm;
+}
+
+.chip {
+  @apply mr-1.5 inline-block cursor-pointer rounded-[14px] border border-fit-orange px-2.5 py-1 text-fit-orange;
+  margin-bottom: 8px;
+}
+
+.chip.a {
+  @apply bg-fit-orange text-[#111];
+}
+
+.sel {
+  @apply outline outline-2 outline-fit-orange;
+}
